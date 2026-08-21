@@ -1,0 +1,3 @@
+# Core demo has no dependencies (standard library only).
+# Optional, for --backend openai:
+openai>=1.40
