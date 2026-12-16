@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="962" height="1067" viewBox="0 0 962 1067" role="img" aria-labelledby="title description">
+  <title id="title">Recursive language models in a REPL workflow from query to answer</title>
+  <desc id="description">query → RecursiveLM orchestrator. RecursiveLM orchestrator → backend policy (plan()). backend policy → RecursiveLM orchestrator (next action). RecursiveLM orchestrator → ContextEnvironment 5,000 tickets offloaded never in a prompt (stats / peek / grep / partition). ContextEnvironment 5,000 tickets offloaded never in a prompt → RecursiveLM orchestrator (small observations). RecursiveLM orchestrator → leaf LM call (recurse: chunk 1). RecursiveLM orchestrator → leaf LM call (recurse: chunk N). leaf LM call → aggregate + count (labels). leaf LM call → aggregate + count (labels). aggregate + count → answer.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-gauge" class="glyph"><path d="M5 35a20 20 0 1 1 38 0H5ZM9 22l4 2m4-12 2 4m12-4-2 4m10 6-4 2M24 30l7-11"/><circle cx="24" cy="30" r="3"/></g>
+    <g id="i-join" class="glyph"><circle cx="10" cy="8" r="5"/><circle cx="24" cy="40" r="5"/><circle cx="38" cy="8" r="5"/><path d="M10 13c0 12 14 7 14 22m14-22c0 12-14 7-14 22"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+  </defs>
+  <rect x="1" y="1" width="960" height="1065" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M230.26,68.31 C230.26,78.45 230.26,89.8 230.26,100.68" class="edge-bg"/><path d="M230.26,68.31 C230.26,78.45 230.26,89.8 230.26,100.68" class="edge"/><polygon class="arrow" points="233.86,100.34 230.26,110.64 226.65,100.34"/></g>
+    <g class="gray"><path d="M80.84,181.65 C71.05,188.32 62.31,196.35 55.26,206.02 45.3,219.66 47.25,229.15 55.26,244.02 57.75,248.64 60.81,252.95 64.28,256.95" class="edge-bg"/><path d="M80.84,181.65 C71.05,188.32 62.31,196.35 55.26,206.02 45.3,219.66 47.25,229.15 55.26,244.02 57.75,248.64 60.81,252.95 64.28,256.95" class="edge"/><polygon class="arrow" points="66.69,254.26 71.48,264.07 61.62,259.39"/></g>
+    <g class="gray"><path d="M142.77,266.68 C145.44,247.74 150.94,224.24 162.26,206.02 165,201.6 168.22,197.37 171.73,193.35" class="edge-bg"/><path d="M142.77,266.68 C145.44,247.74 150.94,224.24 162.26,206.02 165,201.6 168.22,197.37 171.73,193.35" class="edge"/><polygon class="arrow" points="169.08,190.91 178.85,186.05 174.24,195.94"/></g>
+    <g class="gray"><path d="M367.86,183.41 C410.65,200.96 453.15,227.41 478.26,267.02 514.69,324.48 455.58,375.75 389.37,412.06" class="edge-bg"/><path d="M367.86,183.41 C410.65,200.96 453.15,227.41 478.26,267.02 514.69,324.48 455.58,375.75 389.37,412.06" class="edge"/><polygon class="arrow" points="391.21,415.16 380.42,416.81 387.83,408.79"/></g>
+    <g class="gray"><path d="M273.93,419 C289.65,365.13 307.14,276.49 280.26,206.02 278.82,202.25 277,198.57 274.91,195.02" class="edge-bg"/><path d="M273.93,419 C289.65,365.13 307.14,276.49 280.26,206.02 278.82,202.25 277,198.57 274.91,195.02" class="edge"/><polygon class="arrow" points="272.07,197.25 269.17,186.72 278,193.15"/></g>
+    <g class="gray"><path d="M80.79,179.02 C66.62,186.15 53.41,195.01 42.26,206.02 -18.15,265.68 -2.95,314.93 22.26,396.01 41.81,458.88 57.09,474.23 106.26,518.01 123.5,533.36 144.2,546.77 164.68,558" class="edge-bg"/><path d="M80.79,179.02 C66.62,186.15 53.41,195.01 42.26,206.02 -18.15,265.68 -2.95,314.93 22.26,396.01 41.81,458.88 57.09,474.23 106.26,518.01 123.5,533.36 144.2,546.77 164.68,558" class="edge"/><polygon class="arrow" points="166.12,554.68 173.54,562.69 162.75,561.06"/></g>
+    <g class="gray"><path d="M379.62,163.89 C533.26,182.41 750.26,222.32 750.26,300.01 750.26,300.01 750.26,300.01 750.26,600.01 750.26,661.61 571.58,691.39 453.67,704.34" class="edge-bg"/><path d="M379.62,163.89 C533.26,182.41 750.26,222.32 750.26,300.01 750.26,300.01 750.26,300.01 750.26,600.01 750.26,661.61 571.58,691.39 453.67,704.34" class="edge"/><polygon class="arrow" points="454.14,707.91 443.52,705.42 453.38,700.75"/></g>
+    <g class="gray"><path d="M211.32,633.39 C197.35,646.23 183.73,662.14 176.26,680.01 157.8,724.19 164.19,779.53 172.77,818.13" class="edge-bg"/><path d="M211.32,633.39 C197.35,646.23 183.73,662.14 176.26,680.01 157.8,724.19 164.19,779.53 172.77,818.13" class="edge"/><polygon class="arrow" points="176.23,817.1 175.13,827.96 169.22,818.79"/></g>
+    <g class="gray"><path d="M315.42,748.3 C291.33,770.07 259.62,798.72 233.66,822.18" class="edge-bg"/><path d="M315.42,748.3 C291.33,770.07 259.62,798.72 233.66,822.18" class="edge"/><polygon class="arrow" points="236.26,824.68 226.2,828.91 231.43,819.33"/></g>
+    <g class="gray"><path d="M186.26,900.3 C186.26,910.44 186.26,921.78 186.26,932.66" class="edge-bg"/><path d="M186.26,900.3 C186.26,910.44 186.26,921.78 186.26,932.66" class="edge"/><polygon class="arrow" points="189.86,932.32 186.26,942.62 182.65,932.32"/></g>
+    <g class="ink"><rect class="node" x="157.26" y="0.02" width="146" height="68" rx="14"/><circle class="well" cx="188.26" cy="34.02" r="20"/><use xlink:href="#i-search" transform="translate(175.06,20.82) scale(.55)"/><text x="251.26" y="40.02" class="main">query</text></g>
+    <g class="green"><rect class="node" x="81.26" y="115.02" width="298" height="68" rx="14"/><circle class="well" cx="112.26" cy="149.02" r="20"/><use xlink:href="#i-join" transform="translate(99.06,135.82) scale(.55)"/><text x="251.26" y="155.02" class="main">RecursiveLM orchestrator</text></g>
+    <g class="violet"><rect class="node" x="36.76" y="267.01" width="207" height="68" rx="14"/><circle class="well" cx="67.76" cy="301.01" r="20"/><use xlink:href="#i-shield" transform="translate(54.56,287.81) scale(.55)"/><text x="161.26" y="307.01" class="main">backend policy</text></g>
+    <g class="blue"><rect class="node" x="119.76" y="419.01" width="275" height="99" rx="14"/><circle class="well" cx="150.76" cy="468.51" r="20"/><use xlink:href="#i-gauge" transform="translate(137.56,455.31) scale(.55)"/><text x="278.26" y="451.51" class="main">ContextEnvironment</text><text x="278.26" y="474.51" class="sub">5,000 tickets offloaded</text><text x="278.26" y="497.51" class="sub">never in a prompt</text></g>
+    <g class="blue"><rect class="node" x="170.26" y="565.01" width="174" height="68" rx="14"/><circle class="well" cx="201.26" cy="599.01" r="20"/><use xlink:href="#i-send" transform="translate(188.06,585.81) scale(.55)"/><text x="278.26" y="605.01" class="main">leaf LM call</text></g>
+    <g class="blue"><rect class="node" x="265.26" y="680.01" width="174" height="68" rx="14"/><circle class="well" cx="296.26" cy="714.01" r="20"/><use xlink:href="#i-send" transform="translate(283.06,700.81) scale(.55)"/><text x="373.26" y="720.01" class="main">leaf LM call</text></g>
+    <g class="violet"><rect class="node" x="67.26" y="832" width="238" height="68" rx="14"/><circle class="well" cx="98.26" cy="866" r="20"/><use xlink:href="#i-shield" transform="translate(85.06,852.8) scale(.55)"/><text x="207.26" y="872" class="main">aggregate + count</text></g>
+    <g class="ink"><rect class="node" x="113.26" y="947" width="146" height="68" rx="14"/><circle class="well" cx="144.26" cy="981" r="20"/><use xlink:href="#i-check" transform="translate(131.06,967.8) scale(.55)"/><text x="207.26" y="987" class="main">answer</text></g>
+    <g class="gray"><rect class="pill" x="59.26" y="210.02" width="67" height="30" rx="10"/><text x="92.76" y="230.62" class="badge">plan()</text></g>
+    <g class="gray"><rect class="pill" x="166.26" y="210.02" width="108" height="30" rx="10"/><text x="220.26" y="230.62" class="badge">next action</text></g>
+    <g class="gray"><rect class="pill" x="493.38" y="275.51" width="175" height="51" rx="10"/><text x="580.88" y="296.11" class="badge">stats / peek / grep /</text><text x="580.88" y="317.11" class="badge">partition</text></g>
+    <g class="gray"><rect class="pill" x="298.22" y="286.01" width="166" height="30" rx="10"/><text x="381.22" y="306.61" class="badge">small observations</text></g>
+    <g class="gray"><rect class="pill" x="26.26" y="362.01" width="145" height="30" rx="10"/><text x="98.76" y="382.61" class="badge">recurse: chunk 1</text></g>
+    <g class="gray"><rect class="pill" x="754.26" y="453.51" width="151" height="30" rx="10"/><text x="829.76" y="474.11" class="badge">recurse: chunk N</text></g>
+    <g class="gray"><rect class="pill" x="180.26" y="699.01" width="67" height="30" rx="10"/><text x="213.76" y="719.61" class="badge">labels</text></g>
+    <g class="gray"><rect class="pill" x="293.01" y="775.01" width="67" height="30" rx="10"/><text x="326.51" y="795.61" class="badge">labels</text></g>
+  </g>
+</svg>
