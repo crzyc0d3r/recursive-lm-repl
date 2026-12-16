@@ -1,12 +1,6 @@
-# Recursive LM REPL
+# Recursive language models in a REPL
 
-A minimal, dependency-free implementation of the **recursive language model**
-pattern: instead of stuffing a huge context into a model's prompt (and paying
-for it with "context rot" — recall and reasoning that degrade as the prompt
-grows), the context is offloaded as a **variable in a REPL-style environment**.
-The model interacts with it programmatically — peek at a slice, grep for
-patterns, partition into chunks — and **calls itself recursively** on the small
-chunks, so no single model invocation ever faces the full input.
+Explore the **recursive language model** pattern without external dependencies. The environment keeps the full input in a variable. The model inspects slices, searches for patterns and delegates smaller chunks to recursive calls.
 
 The demo answers a query over 5,000 synthetic support tickets:
 
@@ -31,27 +25,15 @@ and the minimal variant at [alexzhang13/rlm-minimal](https://github.com/alexzhan
 
 | File | Responsibility |
 |---|---|
-| `rlm/environment.py` | `ContextEnvironment`: holds the offloaded context; exposes `stats`, `peek`, `grep`, `partition` and logs every operation. |
-| `rlm/backends.py` | `MockBackend` (deterministic root policy + keyword leaf classifier) and optional `OpenAIBackend` (real leaf calls, env-var API key). |
-| `rlm/orchestrator.py` | `RecursiveLM`: the plan → execute → observe loop; spawns one leaf sub-call per chunk during `recurse`; aggregates into the final answer. |
-| `demo.py` | Generates the 5,000-ticket log, runs the full trajectory, verifies the answer against ground truth. |
-| `test_rlm.py` | Unit test for the environment primitives + end-to-end count check. |
+| [`rlm/environment.py`](rlm/environment.py) | `ContextEnvironment`: holds the offloaded context; exposes `stats`, `peek`, `grep`, `partition` and logs every operation. |
+| [`rlm/backends.py`](rlm/backends.py) | `MockBackend` (deterministic root policy + keyword leaf classifier) and optional `OpenAIBackend` (real leaf calls, env-var API key). |
+| [`rlm/orchestrator.py`](rlm/orchestrator.py) | `RecursiveLM`: the plan → execute → observe loop; spawns one leaf sub-call per chunk during `recurse`; aggregates into the final answer. |
+| [`demo.py`](demo.py) | Generates the 5,000-ticket log, runs the full trajectory, verifies the answer against ground truth. |
+| [`test_rlm.py`](test_rlm.py) | Unit test for the environment primitives + end-to-end count check. |
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    Q[query] --> ORCH[RecursiveLM orchestrator]
-    ORCH -- "plan()" --> BE[backend policy]
-    BE -- next action --> ORCH
-    ORCH -- "stats / peek / grep / partition" --> ENV[ContextEnvironment<br/>5,000 tickets offloaded<br/>never in a prompt]
-    ENV -- small observations --> ORCH
-    ORCH -- "recurse: chunk 1" --> L1[leaf LM call]
-    ORCH -- "recurse: chunk N" --> LN[leaf LM call]
-    L1 -- labels --> AGG[aggregate + count]
-    LN -- labels --> AGG
-    AGG --> A[answer]
-```
+![Recursive language models in a REPL workflow from query to answer](docs/architecture.svg)
 
 ## Run it
 
